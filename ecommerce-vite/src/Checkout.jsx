@@ -215,26 +215,26 @@ export default function Checkout() {
                 <span>
                   {i.title} ×{i.quantity}
                 </span>
-                <span>₹{(i.price * i.quantity).toFixed(2)}</span>
+                <span>${(i.price * i.quantity).toFixed(2)}</span>
               </div>
             ))}
           </div>
 
           <div className="flex justify-between text-gray-700 font-medium mb-2">
             <span>Subtotal</span>
-            <span>₹{cart.totalAmount.toFixed(2)}</span>
+            <span>${cart.totalAmount.toFixed(2)}</span>
           </div>
 
           {promo.applied && (
             <div className="flex justify-between text-green-600 mb-2">
               <span>Discount ({promo.applied.discountType})</span>
-              <span>-₹{discountAmount.toFixed(2)}</span>
+              <span>-${discountAmount.toFixed(2)}</span>
             </div>
           )}
 
           <div className="flex justify-between text-lg font-semibold border-t border-gray-200 pt-3">
             <span>Total</span>
-            <span>₹{totalAfterDiscount.toFixed(2)}</span>
+            <span>${totalAfterDiscount.toFixed(2)}</span>
           </div>
 
           <button

@@ -13,6 +13,13 @@ export const fetchOrdersByUser = createAsyncThunk('orders/fetchByUser', async (u
   return res.data
 })
 
+// cancel order
+export const cancelOrder = createAsyncThunk('orders/cancel', async (orderId) => {
+  const res = await api.put(`/api/orders/${orderId}/cancel`)
+  return { orderId, data: res.data }
+})
+
+
 const ordersSlice = createSlice({
   name: 'orders',
   initialState: { list: [], status: 'idle', error: null },
@@ -25,6 +32,14 @@ const ordersSlice = createSlice({
       .addCase(fetchOrdersByUser.pending, (s) => { s.status = 'loading' })
       .addCase(fetchOrdersByUser.fulfilled, (s, a) => { s.status = 'succeeded'; s.list = a.payload })
       .addCase(fetchOrdersByUser.rejected, (s, a) => { s.status = 'failed'; s.error = a.error.message })
+
+
+      .addCase(cancelOrder.fulfilled, (s, a) => {
+        const index = s.list.findIndex(o => o.id === a.payload.orderId)
+        if (index !== -1) {
+          s.list[index].status = 'CANCELLED'
+        }
+      })
   },
 })
 

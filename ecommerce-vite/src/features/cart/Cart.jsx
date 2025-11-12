@@ -16,7 +16,7 @@ export default function Cart() {
   const onCheckout = () => navigate('/checkout')
 
   return (
-    <div className="container mx-auto px-4 py-10 bg-white min-h-screen">
+    <div className="mt-6 container mx-auto px-4 py-10 bg-white min-h-screen">
       <h2 className="text-3xl font-bold text-gray-900 mb-8 tracking-tight">
         🛒 Your Cart
       </h2>
@@ -29,7 +29,7 @@ export default function Cart() {
           </Link>
         </div>
       ) : (
-        <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200">
+        <div className="mt-6 bg-white p-6 rounded-xl shadow-md border border-gray-200">
           {/* Cart Items */}
           <div className="divide-y divide-gray-100">
             {cart.items.map((it) => (

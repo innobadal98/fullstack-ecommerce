@@ -6,11 +6,13 @@ import ProductDetails from './features/product/ProductDetails'
 import Cart from './features/cart/Cart'
 import Checkout from './Checkout'
 import Orders from './features/orders/Orders'
+import Footer from './components/Footer'
 
 export default function App(){
   return (
     <>
       <Header />
+      
       <main style={{ padding: 16 }}>
         <Routes>
           <Route path='/' element={<ProductsList/>} />
@@ -20,6 +22,8 @@ export default function App(){
           <Route path='/orders' element={<Orders/>} />
         </Routes>
       </main>
+
+      <Footer/>
     </>
   )
 }

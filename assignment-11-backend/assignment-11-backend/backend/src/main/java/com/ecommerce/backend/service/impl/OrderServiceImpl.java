@@ -167,21 +167,6 @@ public class OrderServiceImpl implements OrderService {
         return "Order cancelled successfully";
     }
 
-    // scheduler - auto deliver after 6 hours
-    @Scheduled(fixedRate = 300000) // every 5 min
-    @Transactional
-    public void autoDeliverOrders() {
-        List<Order> placedOrders = orderDao.findByStatus(OrderStatus.PLACED);
-
-        for (Order order : placedOrders) {
-            if (order.getOrderDate().isBefore(LocalDateTime.now().minusHours(6))) {
-                order.setStatus(OrderStatus.DELIVERED);
-                order.setDeliveryDate(LocalDateTime.now());
-                orderDao.save(order);
-            }
-        }
-    }
-
     // get order summary list
     @Override
     @Transactional(readOnly = true)

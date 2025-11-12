@@ -1,3 +1,4 @@
+// src/features/products/ProductsList.js
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchProducts } from './productsSlice'
@@ -22,23 +23,28 @@ export default function ProductsList() {
   )
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      {/* Page Title */}
-      <h1 className="text-2xl font-bold text-gray-800 mb-6">Products</h1>
-
-      {/* Search + Filter Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+    <div className="mt-6 container mx-auto px-4 py-8">
+      {/* Sticky Search + Filter Bar */}
+      <div
+        className="
+          sticky top-[65px] z-40
+          bg-[#f9fafb] 
+          flex flex-col sm:flex-row gap-1 mb-6 
+          py-3 px-4 
+          border border-gray-200 rounded-lg shadow-sm
+        "
+      >
         <input
           type="text"
           placeholder="Search products..."
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          className="flex-1 border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="flex-1 border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
         />
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          className="border border-gray-300 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
         >
           <option value="">All categories</option>
           {categories.map((c) => (
@@ -48,6 +54,9 @@ export default function ProductsList() {
           ))}
         </select>
       </div>
+
+      {/* Page Title */}
+      <h1 className="text-2xl font-bold text-gray-800 mb-6">Products</h1>
 
       {/* Loader */}
       {status === 'loading' && (
